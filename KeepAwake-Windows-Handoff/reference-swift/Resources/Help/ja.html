@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeepAwake ヘルプ</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font: 14px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    margin: 0; padding: 28px 32px 40px;
+    max-width: 720px;
+    color: #1d1d1f;
+    background: #ffffff;
+  }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 26px 0 8px; }
+  p, li { margin: 8px 0; }
+  code, kbd {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 12.5px;
+    background: rgba(128,128,128,0.16);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  pre {
+    background: rgba(128,128,128,0.16);
+    padding: 10px 12px; border-radius: 6px; overflow-x: auto;
+  }
+  .muted { opacity: 0.62; font-size: 12.5px; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #f5f5f7; background: #1e1e1e; }
+  }
+</style>
+</head>
+<body>
+<h1>KeepAwake</h1>
+<p class="muted">バージョン 1.1.0</p>
+
+<p>KeepAwake はDock に常駐します。作業中の Mac のスリープを抑止するため、
+長いダウンロード、レンダリング、ビデオ通話、プレゼンテーションが
+アイドルスリープで中断されないようにします。</p>
+
+<h2>はじめに</h2>
+<ol>
+  <li>Dock のコーヒーアイコンをクリックします。</li>
+  <li>スリープを抑止する時間を選びます。</li>
+  <li>もう一度アイコンをクリックすると残り時間が確認できます。
+      途中で止めたい場合は <strong>解除</strong> を選びます。</li>
+</ol>
+
+<h2>プリセット</h2>
+<ul>
+  <li>10 分</li>
+  <li>30 分</li>
+  <li>1 時間</li>
+  <li>2 時間</li>
+  <li>4 時間</li>
+  <li>12 時間</li>
+  <li>無期限</li>
+</ul>
+
+<h2>ディスプレイのスリープを許可</h2>
+<p>デフォルトでは KeepAwake はシステムとディスプレイの両方のスリープを抑止するため、
+画面は消えません。<strong>ディスプレイのスリープを許可</strong> をオンにすると、
+システムのスリープを抑止したまま、ディスプレイは通常どおり消灯します。
+変更はすぐに反映され、タイマーを作り直す必要はありません。</p>
+
+<h2>動作の確認方法</h2>
+<p>ターミナルを開いて次を実行してください。</p>
+<pre>pmset -g assertions</pre>
+<p>KeepAwake が有効な間は、
+<code>PreventUserIdleDisplaySleep</code> または
+<code>PreventUserIdleSystemSleep</code> を含む行と、
+名前として <code>KeepAwake is keeping your Mac awake</code> が表示されます。
+解除または終了すると、この行は消えます。</p>
+
+<h2>よくある質問</h2>
+<p><strong>手動のスリープも防げますか？</strong><br>
+いいえ。KeepAwake が防ぐのは <em>アイドルによる自動</em> スリープだけです。
+自分で「スリープ」を選んだり、蓋を閉じたりすれば、Mac はそのままスリープします。</p>
+
+<p><strong>Mac がスリープ中、カウントダウンはどうなりますか？</strong><br>
+カウントダウンは一時停止します。KeepAwake はシステムがスリープすると
+止まる時計で経過時間を測るため、残り時間はそのまま正しく保たれます。</p>
+
+<p><strong>バッテリー駆動でも動作しますか？</strong><br>
+はい。電源の種類にかかわらずアサーションは有効です。</p>
+
+<h2>言語</h2>
+<p>メニューの <strong>言語</strong> から English、日本語、簡体中文、繁體中文を
+切り替えられます。メニューは即座に更新されます。</p>
+
+<h2>ライセンス</h2>
+<p>KeepAwake は MIT ライセンスのもとで公開されています。
+全項はメニューの <strong>ライセンス契約</strong> からいつでも確認できます。</p>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KeepAwake Help</title>
+<style>
+body { font-family: "Segoe UI", "Microsoft YaHei", "Hiragino Sans", sans-serif; font-size: 14px; line-height: 1.7; margin: 0; padding: 24px 28px 32px; max-width: 700px; color: #1d1d1f; background: #ffffff; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 24px 0 6px; }
+p, li { margin: 8px 0; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; background: #f0f0f0; padding: 1px 4px; }
+pre { background: #f0f0f0; border: 1px solid #e0e0e0; padding: 10px 12px; overflow-x: auto; }
+.muted { color: #767676; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>KeepAwake</h1>
+<p class="muted">Version 1.1.0</p>
+
+<p>KeepAwake lives in the system tray. It asks Windows to keep your PC awake
+while you work, so long downloads, renders, video calls and presentations are
+not interrupted by idle sleep.</p>
+
+<h2>Getting started</h2>
+<ol>
+  <li>Click the KeepAwake icon in the notification area (system tray).</li>
+  <li>Choose how long to stay awake.</li>
+  <li>Click the icon again to check the remaining time, or choose
+      <strong>Deactivate</strong> to stop early.</li>
+</ol>
+
+<h2>Presets</h2>
+<ul>
+  <li>10 minutes</li>
+  <li>30 minutes</li>
+  <li>1 hour</li>
+  <li>2 hours</li>
+  <li>4 hours</li>
+  <li>12 hours</li>
+  <li>Indefinitely</li>
+</ul>
+
+<h2>Allow display to sleep</h2>
+<p>By default KeepAwake keeps both the system <em>and</em> the display awake,
+so the screen never turns off. Turn on <strong>Allow display to sleep</strong>
+to let the display turn off normally while the system still stays awake.
+The change takes effect immediately &mdash; no need to restart the timer.</p>
+
+<h2>Verifying it works</h2>
+<p>Open Command Prompt and run:</p>
+<pre>powercfg /requests</pre>
+<p>While KeepAwake is active, the output lists a power request held by
+<code>KeepAwake.exe</code>, with a request type of <code>SystemRequired</code>
+or <code>DisplayRequired</code>. When you deactivate or quit, that entry
+disappears.</p>
+
+<p>If your Windows build does not list the request there, verify the behaviour
+instead: start a 30&nbsp;minute timer, leave the PC idle for a few minutes and
+confirm the display never turns off.</p>
+
+<h2>Common questions</h2>
+<p><strong>Will it stop me from sleeping manually?</strong><br>
+No. KeepAwake only prevents <em>automatic</em> idle sleep. If you choose
+<em>Sleep</em> yourself, the PC still sleeps.</p>
+
+<p><strong>What happens to the countdown while the PC is asleep?</strong><br>
+The countdown pauses. KeepAwake measures elapsed time with a clock that stops
+while the system is asleep, so the remaining time stays correct.</p>
+
+<p><strong>Does it work on battery?</strong><br>
+Yes. The power request applies regardless of power source.</p>
+
+<p><strong>Modern Standby (sleep-capable laptops)?</strong><br>
+On battery power, Windows may cut the system power request a few minutes after
+the display turns off. Keep the display awake (leave
+<strong>Allow display to sleep</strong> off) or stay on mains power if you need
+a long session.</p>
+
+<h2>Language</h2>
+<p>Use the <strong>Language</strong> menu to switch between English, 日本語,
+简体中文 and 繁體中文. The menu updates immediately.</p>
+
+<h2>License</h2>
+<p>KeepAwake is released under the MIT License. You can read the full text at
+any time from <strong>License Agreement</strong> in the menu.</p>
+</body>
+</html>

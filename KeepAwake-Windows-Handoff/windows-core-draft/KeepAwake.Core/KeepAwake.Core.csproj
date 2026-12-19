@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      多目标：
+        net48  → 打进 Windows 版 KeepAwake.exe（.NET Framework 4.8，Win10 1903+/Win11 自带）
+        net8.0 → 仅供跨平台单元测试在 macOS/Linux 上真实验证核心逻辑
+      两份产物共用同一份源码，测试跑过的逻辑与 Windows 版跑的是同一份代码。
+    -->
+    <TargetFrameworks>net48;net8.0</TargetFrameworks>
+    <LangVersion>8.0</LangVersion>
+    <RootNamespace>KeepAwake.Core</RootNamespace>
+    <AssemblyName>KeepAwake.Core</AssemblyName>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <!-- 仅编译期需要：提供 .NET Framework 4.8 的引用程序集，让 macOS 上也能交叉编译。 -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

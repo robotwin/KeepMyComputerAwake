@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>KeepAwake 說明</title>
+<style>
+body { font-family: "Segoe UI", "Microsoft JhengHei", "Microsoft YaHei", sans-serif; font-size: 14px; line-height: 1.7; margin: 0; padding: 24px 28px 32px; max-width: 700px; color: #1d1d1f; background: #ffffff; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 24px 0 6px; }
+p, li { margin: 8px 0; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; background: #f0f0f0; padding: 1px 4px; }
+pre { background: #f0f0f0; border: 1px solid #e0e0e0; padding: 10px 12px; overflow-x: auto; }
+.muted { color: #767676; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>KeepAwake</h1>
+<p class="muted">版本 1.1.0</p>
+
+<p>KeepAwake 常駐在通知區域（系統匣）。它向 Windows 請求保持此 PC 喚醒，
+讓長時間下載、算繪、視訊通話與簡報不會因為閒置睡眠而被打斷。</p>
+
+<h2>快速上手</h2>
+<ol>
+  <li>點選通知區域的 KeepAwake 圖示。</li>
+  <li>選擇要保持喚醒的時長。</li>
+  <li>再次點選圖示可查看剩餘時間；若想提早結束，請選擇
+      <strong>停止保持喚醒</strong>。</li>
+</ol>
+
+<h2>預設時長</h2>
+<ul>
+  <li>10 分鐘</li>
+  <li>30 分鐘</li>
+  <li>1 小時</li>
+  <li>2 小時</li>
+  <li>4 小時</li>
+  <li>12 小時</li>
+  <li>一直保持</li>
+</ul>
+
+<h2>允許顯示器睡眠</h2>
+<p>預設情況下 KeepAwake 同時阻止系統與顯示器睡眠，螢幕不會熄滅。
+開啟 <strong>允許顯示器睡眠</strong> 後，系統仍保持喚醒，
+但顯示器會如平常一樣自動關閉。變更會立即生效，不需重新開始計時。</p>
+
+<h2>如何驗證是否生效</h2>
+<p>打開「命令提示字元」並執行：</p>
+<pre>powercfg /requests</pre>
+<p>KeepAwake 生效期間，輸出裡會出現由 <code>KeepAwake.exe</code> 持有的
+電源要求項目，要求類型為 <code>SystemRequired</code> 或
+<code>DisplayRequired</code>。停止保持喚醒或結束應用程式後，這一項會消失。</p>
+
+<p>如果你的 Windows 版本沒有列出該要求，請改用行為驗證：
+啟動 30 分鐘計時，讓電腦閒置幾分鐘，確認螢幕沒有熄滅。</p>
+
+<h2>常見問題</h2>
+<p><strong>它會阻止我手動睡眠嗎？</strong><br>
+不會。KeepAwake 只阻止<em>閒置造成的自動</em>睡眠。
+若你自己選擇「睡眠」，PC 仍會睡眠。</p>
+
+<p><strong>PC 睡眠期間倒數會怎樣？</strong><br>
+倒數會暫停。KeepAwake 使用「系統睡眠時停走」的時鐘計算經過時間，
+所以喚醒後剩餘時間依然準確。</p>
+
+<p><strong>用電池時也有效嗎？</strong><br>
+有效。無論使用電源或電池，電源要求都會生效。</p>
+
+<p><strong>Modern Standby（可睡眠的筆記型電腦）呢？</strong><br>
+在電池供電時，Windows 可能在顯示器熄滅幾分鐘後強制終止系統電源要求。
+需要長時間保持喚醒時，請讓「允許顯示器睡眠」保持關閉，或一直接電源使用。</p>
+
+<h2>語言</h2>
+<p>在選單的 <strong>語言</strong> 中可切換 English、日本語、简体中文、繁體中文，
+選單文字會立即更新。</p>
+
+<h2>授權條款</h2>
+<p>KeepAwake 以 MIT 授權條款發布。隨時可以從選單的
+<strong>軟體授權條款</strong> 查看完整內容。</p>
+</body>
+</html>

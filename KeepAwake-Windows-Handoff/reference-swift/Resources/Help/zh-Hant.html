@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeepAwake 說明</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font: 14px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    margin: 0; padding: 28px 32px 40px;
+    max-width: 720px;
+    color: #1d1d1f;
+    background: #ffffff;
+  }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 26px 0 8px; }
+  p, li { margin: 8px 0; }
+  code, kbd {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 12.5px;
+    background: rgba(128,128,128,0.16);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  pre {
+    background: rgba(128,128,128,0.16);
+    padding: 10px 12px; border-radius: 6px; overflow-x: auto;
+  }
+  .muted { opacity: 0.62; font-size: 12.5px; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #f5f5f7; background: #1e1e1e; }
+  }
+</style>
+</head>
+<body>
+<h1>KeepAwake</h1>
+<p class="muted">版本 1.1.0</p>
+
+<p>KeepAwake 常駐在選單列。它向 macOS 請求保持此 Mac 喚醒，
+讓長時間下載、算繪、視訊通話與簡報不會因為閒置睡眠而被打斷。</p>
+
+<h2>快速上手</h2>
+<ol>
+  <li>點選選單列的咖啡杯圖示。</li>
+  <li>選擇要保持喚醒的時長。</li>
+  <li>再次點選圖示可查看剩餘時間；若想提早結束，請選擇
+      <strong>停止保持喚醒</strong>。</li>
+</ol>
+
+<h2>預設時長</h2>
+<ul>
+  <li>10 分鐘</li>
+  <li>30 分鐘</li>
+  <li>1 小時</li>
+  <li>2 小時</li>
+  <li>4 小時</li>
+  <li>12 小時</li>
+  <li>一直保持</li>
+</ul>
+
+<h2>允許顯示器睡眠</h2>
+<p>預設情況下 KeepAwake 同時阻止系統與顯示器睡眠，螢幕不會熄滅。
+開啟 <strong>允許顯示器睡眠</strong> 後，系統仍保持喚醒，
+但顯示器會如平常一樣自動關閉。變更會立即生效，不需重新開始計時。</p>
+
+<h2>如何驗證是否生效</h2>
+<p>打開「終端機」並執行：</p>
+<pre>pmset -g assertions</pre>
+<p>KeepAwake 生效期間，你會看到一行包含
+<code>PreventUserIdleDisplaySleep</code> 或
+<code>PreventUserIdleSystemSleep</code>，名稱為
+<code>KeepAwake is keeping your Mac awake</code>。
+停止保持喚醒或結束應用程式後，這一行會消失。</p>
+
+<h2>常見問題</h2>
+<p><strong>它會阻止我手動睡眠嗎？</strong><br>
+不會。KeepAwake 只阻止<em>閒置造成的自動</em>睡眠。
+若你自己選擇「睡眠」，或闔上筆電上蓋，Mac 仍會睡眠。</p>
+
+<p><strong>Mac 睡眠期間倒數會怎樣？</strong><br>
+倒數會暫停。KeepAwake 使用「系統睡眠時停走」的時鐘計算經過時間，
+所以喚醒後剩餘時間依然準確。</p>
+
+<p><strong>用電池時也有效嗎？</strong><br>
+有效。無論使用電源或電池，斷言都會生效。</p>
+
+<h2>語言</h2>
+<p>在選單的 <strong>語言</strong> 中可切換 English、日本語、简体中文、繁體中文，
+選單文字會立即更新。</p>
+
+<h2>授權條款</h2>
+<p>KeepAwake 以 MIT 授權條款發布。隨時可以從選單的
+<strong>軟體授權條款</strong> 查看完整內容。</p>
+</body>
+</html>
